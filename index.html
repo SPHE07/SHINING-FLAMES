@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shining Flames Beauty Spa</title>
+  <style>
+    body { margin:0; font-family:Arial, sans-serif; background:#f9fafb; color:#333; }
+    header, footer { background:#fff; box-shadow:0 2px 4px rgba(0,0,0,0.1); }
+    header { position:sticky; top:0; z-index:100; }
+    header .wrap, footer .wrap, main .wrap { max-width:1100px; margin:0 auto; padding:1rem; }
+    h1,h2,h3,h4 { margin:0.5em 0; }
+    nav button, nav a { margin-left:1rem; border:none; background:none; cursor:pointer; font-size:1rem; }
+    .btn { padding:0.5rem 1rem; border-radius:6px; cursor:pointer; }
+    .btn-primary { background:#ec4899; color:#fff; }
+    .btn-outline { border:1px solid #ccc; background:#fff; }
+    .grid { display:grid; gap:1rem; }
+    .grid-2 { grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); }
+    .service, .card { background:#fff; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.05); padding:1rem; text-align:center; }
+    .service img { width:100%; height:150px; object-fit:cover; border-radius:6px; margin-bottom:0.5rem; }
+    .cart-drawer { position:fixed; top:0; right:0; width:320px; max-width:100%; height:100%; background:#fff; box-shadow:-2px 0 6px rgba(0,0,0,0.2); padding:1rem; overflow:auto; transform:translateX(100%); transition:transform 0.3s ease; z-index:200; }
+    .cart-drawer.active { transform:translateX(0); }
+    .cart-item { border-bottom:1px solid #eee; padding:0.5rem 0; }
+    .flex { display:flex; align-items:center; justify-content:space-between; }
+    footer { border-top:1px solid #eee; text-align:center; font-size:0.9rem; color:#666; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap flex">
+      <div>
+        <h1>Shining Flames Beauty Spa</h1>
+        <small>Glow • Restore • Revive</small>
+      </div>
+      <nav>
+        <button onclick="scrollToId('services')">Services</button>
+        <button onclick="scrollToId('about')">About</button>
+        <button class="btn btn-primary" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid grid-2" style="margin-top:2rem;">
+      <div>
+        <h2>Welcome to Shining Flames</h2>
+        <p>Professional beauty and body sculpting treatments in a relaxing environment. Choose a service, add to cart, and book your session.</p>
+        <button class="btn btn-primary" onclick="scrollToId('services')">View Services</button>
+        <a href="#contact" class="btn btn-outline">Contact Us</a>
+        <p style="margin-top:1rem; font-size:0.9rem; color:#555;">Open Mon–Sat: 9am – 8pm<br>Address: Seipubi Building, Ground Floor Room LG05A</p>
+      </div>
+      <div class="card">
+        <!-- Replace src below with your uploaded spa image -->
+        <img src="IMG-20250923-WA0087.jpg" alt="Shining Flames Beauty Spa" style="width:100%; border-radius:8px;"/>
+      </div>
+    </section>
+
+    <section id="services" style="margin-top:2rem;">
+      <h3>Our Services</h3>
+      <div class="grid grid-2" style="margin-top:1rem;">
+        <div class="service"><img src="images-wood-therapy.jpg" alt="Wood Therapy"/><h4>Wood Therapy</h4><strong>M500</strong><br><button class="btn btn-primary" onclick="addToCart('Wood Therapy',500)">Add</button></div>
+        <div class="service"><img src="images-butt-lifting.jpg" alt="Butt Lifting"/><h4>Butt Lifting / Enlargement</h4><strong>M500</strong><br><button class="btn btn-primary" onclick="addToCart('Butt Lifting',500)">Add</button></div>
+        <div class="service"><img src="images-cavitation.jpg" alt="Cavitation"/><h4>Cavitation</h4><strong>M500</strong><br><button class="btn btn-primary" onclick="addToCart('Cavitation',500)">Add</button></div>
+        <div class="service"><img src="images-laser-lipo.jpg" alt="Laser Lipo"/><h4>Laser Lipo</h4><strong>M500</strong><br><button class="btn btn-primary" onclick="addToCart('Laser Lipo',500)">Add</button></div>
+        <div class="service"><img src="images-skin-tightening.jpg" alt="Skin Tightening"/><h4>Skin Tightening</h4><strong>M500</strong><br><button class="btn btn-primary" onclick="addToCart('Skin Tightening',500)">Add</button></div>
+        <div class="service"><img src="images-wrinkles.jpg" alt="Wrinkles Removal"/><h4>Wrinkles Removal</h4><strong>M500</strong><br><button class="btn btn-primary" onclick="addToCart('Wrinkles Removal',500)">Add</button></div>
+        <div class="service"><img src="images-calves.jpg" alt="Calves Removal"/><h4>Calves Removal</h4><strong>M400</strong><br><button class="btn btn-primary" onclick="addToCart('Calves Removal',400)">Add</button></div>
+        <div class="service"><img src="images-legs-enlargement.jpg" alt="Legs Enlargement"/><h4>Legs Enlargement (6 Sessions)</h4><strong>M500</strong><br><button class="btn btn-primary" onclick="addToCart('Legs Enlargement',500)">Add</button></div>
+        <div class="service"><img src="images-arm-reduction.jpg" alt="Arm Reduction"/><h4>Arm Reduction</h4><strong>M500</strong><br><button class="btn btn-primary" onclick="addToCart('Arm Reduction',500)">Add</button></div>
+        <div class="service"><img src="images-cellulites.jpg" alt="Cellulites Removal"/><h4>Cellulites Removal</h4><strong>M500</strong><br><button class="btn btn-primary" onclick="addToCart('Cellulites Removal',500)">Add</button></div>
+        <div class="service"><img src="images-hip-dips.jpg" alt="Hip Dips Removal"/><h4>Hip Dips Removal</h4><strong>M500</strong><br><button class="btn btn-primary" onclick="addToCart('Hip Dips Removal',500)">Add</button></div>
+        <div class="service"><img src="images-breast-lifting.jpg" alt="Breast Lifting"/><h4>Breast Lifting</h4><strong>M500</strong><br><button class="btn btn-primary" onclick="addToCart('Breast Lifting',500)">Add</button></div>
+        <div class="service"><img src="images-full-body.jpg" alt="Full Body Massage"/><h4>Massage, Full Body (1hr)</h4><strong>M400</strong><br><button class="btn btn-primary" onclick="addToCart('Full Body Massage',400)">Add</button></div>
+        <div class="service"><img src="images-back-neck.jpg" alt="Back and Neck"/><h4>Back and Neck (1hr)</h4><strong>M300</strong><br><button class="btn btn-primary" onclick="addToCart('Back and Neck Massage',300)">Add</button></div>
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:2rem;" class="card">
+      <h3>About Shining Flames</h3>
+      <p>Shining Flames Beauty Spa provides professional body treatments: sculpting, massages, and skin therapies. We combine modern technology with expert hands to help you achieve your goals safely and effectively.</p>
+    </section>
+
+    <section id="contact" style="margin-top:2rem; margin-bottom:3rem;">
+      <h3>Contact & Location</h3>
+      <div class="grid grid-2" style="margin-top:1rem;">
+        <div class="card">
+          <p><strong>Phone:</strong> (+266) 6221 6327 / 5846 8534</p>
+          <p><strong>WhatsApp:</strong> Both numbers above</p>
+          <p><strong>Email :</strong> tlalengmohale183@gmail.com</p>
+          <p><strong>Address:</strong> Seipubi Building, Ground Floor Room LG05A</p>
+          <textarea id="message" placeholder="Any questions?" style="width:100%; margin-top:1rem; padding:0.5rem;"></textarea>
+          <button class="btn btn-primary" style="margin-top:0.5rem;" onclick="sendMessage()">Send</button>
+        </div>
+        <div class="card">Map placeholder</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cart" class="cart-drawer">
+    <h4>Your Cart</h4>
+    <div id="cart-items"></div>
+    <div id="cart-summary"></div>
+    <button class="btn btn-primary" onclick="checkout()">Checkout</button>
+    <button class="btn btn-outline" onclick="clearCart()">Clear</button>
+  </div>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> Shining Flames Beauty Spa </div>
+  </footer>
+
+  <script>
+    const cart = [];
+    function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+    function toggleCart(){ document.getElementById('cart').classList.toggle('active'); renderCart(); }
+    function addToCart(name,price){ cart.push({name,price}); updateCartCount(); renderCart(); toggleCart(); }
+    function updateCartCount(){ document.getElementById('cart-count').innerText = cart.length; }
+    function renderCart(){
+      const itemsDiv = document.getElementById('cart-items');
+      itemsDiv.innerHTML = cart.map((c,i)=>`<div class='cart-item flex'><span>${c.name}</span><span>M${c.price}</span></div>`).join('');
+      const total = cart.reduce((s,c)=>s+c.price,0);
+      document.getElementById('cart-summary').innerHTML = `<strong>Total: M${total}</strong>`;
+    }
+    function clearCart(){ cart.length=0; updateCartCount(); renderCart(); }
+    function checkout(){ alert('Demo checkout — no payment processed.'); }
+    function sendMessage(){ alert('Message sent (demo).'); document.getElementById('message').value=''; }
+    document.getElementById('year').innerText = new Date().getFullYear();
+  </script>
+</body>
+</html>
